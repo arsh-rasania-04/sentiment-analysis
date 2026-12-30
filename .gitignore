@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.venv-transformer/
+venv/
+
+# Data & model weights
+data/raw/
+data/processed/
+models/
+!models/.gitkeep
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# OS / IDE
+.DS_Store
+.ipynb_checkpoints/

@@ -1,0 +1,49 @@
+Some weights of XLMRobertaForSequenceClassification were not initialized from the model checkpoint at xlm-roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Map:   0%|          | 0/13468 [00:00<?, ? examples/s]Map:  52%|█████▏    | 7000/13468 [00:00<00:00, 59011.42 examples/s]Map:  97%|█████████▋| 13000/13468 [00:00<00:00, 47808.93 examples/s]Map: 100%|██████████| 13468/13468 [00:00<00:00, 49564.39 examples/s]
+Map:   0%|          | 0/2886 [00:00<?, ? examples/s]Map: 100%|██████████| 2886/2886 [00:00<00:00, 62562.40 examples/s]
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+  0%|          | 0/1684 [00:00<?, ?it/s]  0%|          | 1/1684 [00:01<54:31,  1.94s/it]  0%|          | 2/1684 [00:03<46:02,  1.64s/it]  0%|          | 3/1684 [00:04<40:39,  1.45s/it]  0%|          | 4/1684 [00:05<38:18,  1.37s/it]  0%|          | 5/1684 [00:07<38:19,  1.37s/it]  0%|          | 6/1684 [00:08<39:00,  1.39s/it]Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/arsh/data_projects/hinglish-sentiment/src/train_transformer.py", line 440, in <module>
+    main()
+  File "/Users/arsh/data_projects/hinglish-sentiment/src/train_transformer.py", line 426, in main
+    result = train_and_tune_transformer(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/arsh/data_projects/hinglish-sentiment/src/train_transformer.py", line 267, in train_and_tune_transformer
+    trainer, tokenizer, val_metrics, val_logits = train_single_trial(
+                                                  ^^^^^^^^^^^^^^^^^^^
+  File "/Users/arsh/data_projects/hinglish-sentiment/src/train_transformer.py", line 197, in train_single_trial
+    trainer.train()
+  File "/Users/arsh/data_projects/hinglish-sentiment/.venv-transformer/lib/python3.11/site-packages/transformers/trainer.py", line 2123, in train
+    return inner_training_loop(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/arsh/data_projects/hinglish-sentiment/.venv-transformer/lib/python3.11/site-packages/transformers/trainer.py", line 2534, in _inner_training_loop
+    self.optimizer.step()
+  File "/Users/arsh/data_projects/hinglish-sentiment/.venv-transformer/lib/python3.11/site-packages/accelerate/optimizer.py", line 171, in step
+    self.optimizer.step(closure)
+  File "/Users/arsh/data_projects/hinglish-sentiment/.venv-transformer/lib/python3.11/site-packages/torch/optim/lr_scheduler.py", line 137, in wrapper
+    return func.__get__(opt, opt.__class__)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/arsh/data_projects/hinglish-sentiment/.venv-transformer/lib/python3.11/site-packages/torch/optim/optimizer.py", line 487, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/arsh/data_projects/hinglish-sentiment/.venv-transformer/lib/python3.11/site-packages/torch/optim/optimizer.py", line 91, in _use_grad
+    ret = func(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/arsh/data_projects/hinglish-sentiment/.venv-transformer/lib/python3.11/site-packages/torch/optim/adamw.py", line 220, in step
+    adamw(
+  File "/Users/arsh/data_projects/hinglish-sentiment/.venv-transformer/lib/python3.11/site-packages/torch/optim/optimizer.py", line 154, in maybe_fallback
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/arsh/data_projects/hinglish-sentiment/.venv-transformer/lib/python3.11/site-packages/torch/optim/adamw.py", line 782, in adamw
+    func(
+  File "/Users/arsh/data_projects/hinglish-sentiment/.venv-transformer/lib/python3.11/site-packages/torch/optim/adamw.py", line 427, in _single_tensor_adamw
+    denom = (exp_avg_sq.sqrt() / bias_correction2_sqrt).add_(eps)
+             ~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+RuntimeError: MPS backend out of memory (MPS allocated: 7.79 GB, other allocations: 10.04 GB, max allowed: 18.13 GB). Tried to allocate 732.43 MB on private pool. Use PYTORCH_MPS_HIGH_WATERMARK_RATIO=0.0 to disable upper limit for memory allocations (may cause system failure).
+  0%|          | 6/1684 [00:10<46:58,  1.68s/it]

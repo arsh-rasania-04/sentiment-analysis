@@ -1,0 +1,170 @@
+{
+  "split": "test",
+  "num_test_samples": 2887,
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "executed_models": {
+    "baseline": {
+      "display_name": "Baseline (TF-IDF + LogReg)",
+      "source": "models/baseline_tfidf_logreg.joblib",
+      "metrics": {
+        "macro_f1": 0.634393544775116,
+        "accuracy": 0.6304121925874611,
+        "per_class": {
+          "negative": {
+            "precision": 0.6502923976608187,
+            "recall": 0.6510538641686182,
+            "f1": 0.6506729081334114,
+            "support": 854
+          },
+          "neutral": {
+            "precision": 0.5631244323342416,
+            "recall": 0.5724838411819021,
+            "f1": 0.5677655677655677,
+            "support": 1083
+          },
+          "positive": {
+            "precision": 0.6917293233082706,
+            "recall": 0.6778947368421052,
+            "f1": 0.684742158426369,
+            "support": 950
+          }
+        },
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            556,
+            254,
+            44
+          ],
+          [
+            220,
+            620,
+            243
+          ],
+          [
+            79,
+            227,
+            644
+          ]
+        ]
+      },
+      "confusion_matrix_plot": "reports/baseline_test_confusion_matrix.png"
+    },
+    "xlmr": {
+      "display_name": "XLM-RoBERTa-base",
+      "source": "models/xlmr/best_checkpoint",
+      "metrics": {
+        "macro_f1": 0.6553375720129226,
+        "accuracy": 0.6522341531001039,
+        "per_class": {
+          "negative": {
+            "precision": 0.641213389121339,
+            "recall": 0.7177985948477752,
+            "f1": 0.6773480662983425,
+            "support": 854
+          },
+          "neutral": {
+            "precision": 0.6029556650246305,
+            "recall": 0.5650969529085873,
+            "f1": 0.5834127740705434,
+            "support": 1083
+          },
+          "positive": {
+            "precision": 0.7183406113537117,
+            "recall": 0.6926315789473684,
+            "f1": 0.7052518756698821,
+            "support": 950
+          }
+        },
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            613,
+            198,
+            43
+          ],
+          [
+            256,
+            612,
+            215
+          ],
+          [
+            87,
+            205,
+            658
+          ]
+        ]
+      },
+      "confusion_matrix_plot": "reports/xlmr_test_confusion_matrix.png"
+    },
+    "muril": {
+      "display_name": "MuRIL-base-cased",
+      "source": "models/muril/best_checkpoint",
+      "metrics": {
+        "macro_f1": 0.6571285261086048,
+        "accuracy": 0.6522341531001039,
+        "per_class": {
+          "negative": {
+            "precision": 0.6776859504132231,
+            "recall": 0.6721311475409836,
+            "f1": 0.6748971193415638,
+            "support": 854
+          },
+          "neutral": {
+            "precision": 0.5726950354609929,
+            "recall": 0.5964912280701754,
+            "f1": 0.5843509724106739,
+            "support": 1083
+          },
+          "positive": {
+            "precision": 0.7269736842105263,
+            "recall": 0.6978947368421052,
+            "f1": 0.7121374865735768,
+            "support": 950
+          }
+        },
+        "labels": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "confusion_matrix": [
+          [
+            574,
+            252,
+            28
+          ],
+          [
+            216,
+            646,
+            221
+          ],
+          [
+            57,
+            230,
+            663
+          ]
+        ]
+      },
+      "confusion_matrix_plot": "reports/muril_test_confusion_matrix.png"
+    }
+  },
+  "missing_models": [],
+  "artifacts": {
+    "test_evaluation_json": "reports/test_evaluation.json",
+    "test_comparison_csv": "reports/test_comparison.csv",
+    "combined_confusion_matrix_path": "reports/test_confusion_matrices.png"
+  }
+}

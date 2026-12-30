@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hinglish-sentiment"
+version = "0.1.0"
+description = "Code-mixed Hinglish sentiment analysis using SemEval-2020 SentiMix"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "pyyaml>=6.0.1",
+    "emoji>=2.12.0",
+    "requests>=2.31.0",
+    "matplotlib>=3.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+transformer = [
+    "torch==2.5.1",
+    "transformers==4.46.3",
+    "datasets==3.1.0",
+    "accelerate==1.1.1",
+    "sentencepiece==0.2.0",
+    "safetensors==0.4.5",
+    "protobuf==5.29.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,35 @@
+{
+  "primary_model": "muril",
+  "available_models": [
+    "baseline",
+    "xlmr",
+    "muril"
+  ],
+  "total_test_rows": 2887,
+  "total_misclassified": 1004,
+  "error_rate": 0.3477658468998961,
+  "exported_examples": 40,
+  "all_errors_by_failure_mode": {
+    "negation": 342,
+    "spelling_transliteration": 238,
+    "code_mixed_switching": 167,
+    "other_ambiguity": 183,
+    "sarcasm": 74
+  },
+  "exported_by_failure_mode": {
+    "code_mixed_switching": 8,
+    "negation": 8,
+    "other_ambiguity": 8,
+    "sarcasm": 8,
+    "spelling_transliteration": 8
+  },
+  "all_errors_by_confusion_pair": {
+    "negative->neutral": 252,
+    "positive->neutral": 230,
+    "neutral->positive": 221,
+    "neutral->negative": 216,
+    "positive->negative": 57,
+    "negative->positive": 28
+  },
+  "output_csv": "reports/error_analysis.csv"
+}

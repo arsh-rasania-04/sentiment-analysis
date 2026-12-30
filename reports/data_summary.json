@@ -1,0 +1,40 @@
+{
+  "dataset": "SemEval-2020 Task 9 SentiMix (Hinglish)",
+  "source_repo": "https://huggingface.co/datasets/RTT1/SentiMix",
+  "seed": 42,
+  "deduplication": {
+    "raw_rows": 20000,
+    "dropped_short_or_empty": 0,
+    "conflicting_key_groups": 189,
+    "dropped_conflicting_rows": 394,
+    "dropped_consistent_duplicates": 365,
+    "deduplicated_rows": 19241
+  },
+  "splits": {
+    "train": {
+      "rows": 13468,
+      "labels": {
+        "positive": 4430,
+        "negative": 3985,
+        "neutral": 5053
+      }
+    },
+    "val": {
+      "rows": 2886,
+      "labels": {
+        "neutral": 1083,
+        "positive": 949,
+        "negative": 854
+      }
+    },
+    "test": {
+      "rows": 2887,
+      "labels": {
+        "positive": 950,
+        "negative": 854,
+        "neutral": 1083
+      }
+    }
+  },
+  "zero_overlap_verified": true
+}

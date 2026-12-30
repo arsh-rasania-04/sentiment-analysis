@@ -1,0 +1,141 @@
+{
+  "model": "tfidf_word_char_logreg",
+  "split_evaluated": "val",
+  "seed": 42,
+  "best_params": {
+    "word_ngram_range": [
+      1,
+      3
+    ],
+    "char_ngram_range": [
+      3,
+      5
+    ],
+    "C": 0.5,
+    "class_weight": null
+  },
+  "num_trials": 40,
+  "top_5_trials": [
+    {
+      "word_ngram_range": [
+        1,
+        3
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 0.5,
+      "class_weight": null,
+      "val_macro_f1": 0.6487323453603643,
+      "val_accuracy": 0.6441441441441441
+    },
+    {
+      "word_ngram_range": [
+        1,
+        3
+      ],
+      "char_ngram_range": [
+        3,
+        5
+      ],
+      "C": 0.25,
+      "class_weight": null,
+      "val_macro_f1": 0.6440395952267065,
+      "val_accuracy": 0.6396396396396397
+    },
+    {
+      "word_ngram_range": [
+        1,
+        3
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 0.5,
+      "class_weight": null,
+      "val_macro_f1": 0.643640070102967,
+      "val_accuracy": 0.638946638946639
+    },
+    {
+      "word_ngram_range": [
+        1,
+        2
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 0.25,
+      "class_weight": null,
+      "val_macro_f1": 0.6432576623362819,
+      "val_accuracy": 0.6386001386001386
+    },
+    {
+      "word_ngram_range": [
+        1,
+        3
+      ],
+      "char_ngram_range": [
+        2,
+        5
+      ],
+      "C": 0.25,
+      "class_weight": null,
+      "val_macro_f1": 0.6431864262908332,
+      "val_accuracy": 0.6386001386001386
+    }
+  ],
+  "validation_metrics": {
+    "macro_f1": 0.6487323453603643,
+    "accuracy": 0.6441441441441441,
+    "per_class": {
+      "negative": {
+        "precision": 0.6757719714964371,
+        "recall": 0.6662763466042154,
+        "f1": 0.6709905660377359,
+        "support": 854
+      },
+      "neutral": {
+        "precision": 0.5719207579672696,
+        "recall": 0.6131117266851339,
+        "f1": 0.5918003565062389,
+        "support": 1083
+      },
+      "positive": {
+        "precision": 0.7089467723669309,
+        "recall": 0.6596417281348789,
+        "f1": 0.6834061135371179,
+        "support": 949
+      }
+    },
+    "labels": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "confusion_matrix": [
+      [
+        569,
+        244,
+        41
+      ],
+      [
+        203,
+        664,
+        216
+      ],
+      [
+        70,
+        253,
+        626
+      ]
+    ]
+  },
+  "artifacts": {
+    "model_path": "models/baseline_tfidf_logreg.joblib",
+    "metrics_path": "reports/baseline_metrics.json",
+    "confusion_matrix_path": "reports/baseline_confusion_matrix.png"
+  }
+}
